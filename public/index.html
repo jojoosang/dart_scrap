@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DART 오늘의 공시 알림</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="search-panel" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">DART 오늘의 공시</p>
+          <h1 id="title">키워드 공시 하이라이터</h1>
+        </div>
+
+        <form id="searchForm" class="search-form">
+          <label for="keywords">키워드</label>
+          <div class="search-row">
+            <input id="keywords" name="keywords" type="text" autocomplete="off" placeholder="예: 유상증자, 합병, 삼성전자">
+            <button type="submit">조회</button>
+          </div>
+          <p class="hint">키워드를 비우면 DART의 오늘 전체 공시를 가져옵니다. 여러 키워드는 쉼표로 구분하세요.</p>
+        </form>
+
+        <div class="status-grid" aria-live="polite">
+          <div>
+            <span>전체</span>
+            <strong id="totalCount">-</strong>
+          </div>
+          <div>
+            <span>매칭</span>
+            <strong id="matchCount">-</strong>
+          </div>
+          <div>
+            <span>조회 시각</span>
+            <strong id="fetchedAt">-</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-panel">
+        <div class="results-head">
+          <h2>공시 목록</h2>
+          <a href="https://dart.fss.or.kr/dsac001/mainAll.do" target="_blank" rel="noreferrer">DART 원문 페이지</a>
+        </div>
+
+        <div id="notice" class="notice">조회 버튼을 누르면 그 시점의 DART 오늘의 공시를 가져옵니다.</div>
+        <div id="results" class="results" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
